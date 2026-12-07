@@ -26,7 +26,7 @@ Całość działa lokalnie, bez połączenia z internetem.
 ## Instalacja
 
 ```bash
-git clone https://github.com/<użytkownik>/cooking_assistant.git
+git clone https://github.com/Bukaj04/cooking_assistant.git
 cd cooking_assistant
 python -m venv .venv
 .venv\Scripts\activate
