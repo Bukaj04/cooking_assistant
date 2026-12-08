@@ -2,6 +2,13 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+
+"""
+STEROWANIE
+
+w - zapisuje klatki na dysku
+c - rozpoczyna proces kalibracji, jeśli zapisano minimalną oczekiwaną liczbę klatek
+"""
 CAMERA_ID = 0
 FRAME_W, FRAME_H = 1280, 720
 FRAMES_EXPECTED = 30
@@ -24,6 +31,7 @@ detector = cv2.aruco.CharucoDetector(board)
 
 
 def calibrate(all_corners, all_ids, image_size):
+    """Oblicza macierz wewnętrzną i współczynniki dystorcji"""
     obj_points, img_points = [], []
     for corners, ids in zip(all_corners, all_ids):
         obj, img = board.matchImagePoints(corners, ids)
@@ -31,7 +39,7 @@ def calibrate(all_corners, all_ids, image_size):
             obj_points.append(obj)
             img_points.append(img)
 
-    rms, K, dist, rvecs, tvecs, _, _, per_view = cv2.calibrateCameraExtended(
+    rms, K, dist, _, _, _, _, per_view = cv2.calibrateCameraExtended(
         obj_points, img_points, image_size, None, None)
 
     per_view = per_view.ravel()
@@ -43,6 +51,7 @@ def calibrate(all_corners, all_ids, image_size):
 
 
 def main():
+    """Uruchamia proces zbierania klatek, wykrywania planszy ChArUco i końcowo uruchamia proces"""
     cap = cv2.VideoCapture(CAMERA_ID)
     cap.set(cv2.CAP_PROP_FRAME_WIDTH, FRAME_W)
     cap.set(cv2.CAP_PROP_FRAME_HEIGHT, FRAME_H)
@@ -58,7 +67,7 @@ def main():
             continue
         image_size = (frame.shape[1], frame.shape[0])
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-        ch_corners, ch_ids, marker_corners, marker_ids = detector.detectBoard(gray)
+        ch_corners, ch_ids, _, _ = detector.detectBoard(gray)
         view = frame.copy()
         n = 0 if ch_ids is None else len(ch_ids)
         if K is not None:
@@ -77,9 +86,9 @@ def main():
                 all_corners.append(ch_corners)
                 all_ids.append(ch_ids)
                 cv2.imwrite(str(IMG_DIR / f"calib_{len(all_corners):02d}.png"), frame)
-                print(f"Zapisano ujecie {len(all_corners)} ({n} wierzchołków)")
+                print(f"Zapisano ujecie {len(all_corners)}")
             else:
-                print(f"Za malo widocznych wierzchołków")
+                print("Za malo widocznych wierzchołków")
         elif key == ord('c'):
             if len(all_corners) >= MIN_FRAMES:
                 K, dist = calibrate(all_corners, all_ids, image_size)

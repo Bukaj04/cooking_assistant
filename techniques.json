@@ -1,0 +1,80 @@
+{
+  "halve": {
+    "onion": [
+      {"action": "halve", "target": "onion", "slices": 1, "description": "Cut the onion in half through the root."}
+    ],
+    "tomato": [
+      {"action": "halve", "target": "tomato", "slices": 1, "description": "Cut the tomato in half."}
+    ]
+  },
+  "slice": {
+    "cucumber": [
+      {"action": "slice_length", "target": "cucumber", "slices": 12, "description": "Cut the cucumber crosswise into even slices."}
+    ],
+    "tomato": [
+      {"action": "slice_length", "target": "tomato", "slices": 8, "description": "Cut the tomato into even slices."}
+    ],
+    "garlic_clove": [
+      {"action": "slice_length", "target": "garlic_clove", "slices": 6, "description": "Cut the garlic clove into thin slices."}
+    ],
+    "onion": [
+      {"action": "slice_length", "target": "onion", "slices": 10, "description": "Cut the onion into even slices."}
+    ]
+  },
+  "dice": {
+    "onion": [
+      {"action": "halve", "target": "onion", "slices": 1, "description": "Cut the onion in half, leaving the root intact."},
+      {"action": "slice_width", "target": "onion_half", "slices": 6, "description": "Make parallel lengthwise cuts towards the root, without cutting through it."},
+      {"action": "slice_length", "target": "onion_half", "slices": 6, "description": "Make crosswise cuts to produce dice."}
+    ],
+    "tomato": [
+      {"action": "halve", "target": "tomato", "slices": 1, "description": "Cut the tomato in half."},
+      {"action": "dice", "target": "tomato_half", "slices": 5, "description": "Cut a grid pattern on the tomato half to dice."}
+    ]
+  },
+  "chop": {
+    "onion": [
+      {"action": "halve", "target": "onion", "slices": 1, "description": "Cut the onion in half, leaving the root intact."},
+      {"action": "slice_width", "target": "onion_half", "slices": 10, "description": "Make dense lengthwise cuts."},
+      {"action": "slice_length", "target": "onion_half", "slices": 10, "description": "Make dense crosswise cuts to chop."}
+    ],
+    "tomato": [
+      {"action": "halve", "target": "tomato", "slices": 1, "description": "Cut the tomato in half."},
+      {"action": "dice", "target": "tomato_half", "slices": 8, "description": "Cut a dense grid pattern on the tomato half to chop."}
+    ],
+    "garlic_clove": [
+      {"action": "slice_width", "target": "garlic_clove", "slices": 3, "description": "Make lengthwise cuts on the garlic clove."},
+      {"action": "slice_length", "target": "garlic_clove", "slices": 8, "description": "Make dense crosswise cuts to chop the garlic."}
+    ]
+  },
+  "mince": {
+    "onion": [
+      {"action": "halve", "target": "onion", "slices": 1, "description": "Cut the onion in half, leaving the root intact."},
+      {"action": "slice_width", "target": "onion_half", "slices": 12, "description": "Make very fine lengthwise cuts."},
+      {"action": "slice_length", "target": "onion_half", "slices": 12, "description": "Make very fine crosswise cuts to mince."}
+    ],
+    "garlic_clove": [
+      {"action": "slice_width", "target": "garlic_clove", "slices": 4, "description": "Make fine lengthwise cuts on the garlic."},
+      {"action": "slice_length", "target": "garlic_clove", "slices": 12, "description": "Make very fine crosswise cuts to mince."}
+    ]
+  },
+  "crush": {
+    "garlic_clove": [
+      {"action": "crush", "target": "garlic_clove", "slices": 0, "description": "Crush the garlic clove using the flat side of your knife."}
+    ]
+  },
+  "feathers": {
+    "onion": [
+      {"action": "halve", "target": "onion", "slices": 1, "description": "Cut the onion in half."},
+      {"action": "slice_width", "target": "onion_half", "slices": 12, "description": "Cut thin strips along the root-to-tip axis to create feathers."}
+    ]
+  },
+  "strips": {
+    "pepper": [
+      {"action": "highlight", "target": "pepper", "slices": 0,
+       "description": "Cut the pepper in half, remove the seeds and cut it into flat pieces."},
+      {"action": "slice_width", "target": "pepper_slice", "slices": 6,
+       "description": "Cut the pepper pieces lengthwise into strips."}
+    ]
+}
+}

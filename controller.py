@@ -173,6 +173,7 @@ class Timer:
 
 
 def launch_ar(recipe_data):
+    """Uruchamia główną pętlę systemu"""
     #kalibracja Aruco
     cap = cv2.VideoCapture(0)
 

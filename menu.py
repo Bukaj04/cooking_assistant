@@ -6,6 +6,9 @@ import recipe_expander
 import os
 import controller
 
+MODEL_NAME = 'gemma4:e4b'
+
+
 
 def load_json(filepath):
     if not os.path.exists(filepath):
@@ -22,7 +25,7 @@ def save_json(data, filepath):
     print(f"Pomyślnie zapisano rozbudowany przepis w: {filepath}")
 
 
-MODEL_NAME = 'gemma4:e4b'
+
 
 class MainMenu(ctk.CTk):
     def __init__(self):
