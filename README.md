@@ -28,6 +28,7 @@ Całość działa lokalnie, bez połączenia z internetem.
 
 1. **Środowisko wirtualne** – w głównym folderze projektu utwórz i aktywuj środowisko z Pythonem 3.13:
    ```bash
+   git clone https://github.com/Bukaj04/cooking_assistant.git
    cd cooking_assistant
    py -3.13 -m venv .venv
    .venv\Scripts\activate
