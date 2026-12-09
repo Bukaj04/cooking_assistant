@@ -1,3 +1,4 @@
+"""Deterministyczne rozszerzanie przepisu o podkroki na podstawie pliku techniques.json."""
 import json
 import os
 
@@ -15,7 +16,17 @@ def save_json(data, filepath):
 
 
 def expand_recipe(raw_recipe, techniques_data_or_path):
-    """Rozbudowuje odpowiedź modelu o podkroki na bazie pliku techniques.json"""
+    """Rozkłada kroki przepisu na czynności elementarne.
+
+    Krok jest rozszerzany, gdy jego para (czynność, składnik) występuje w pliku
+    technik. Każdy podkrok otrzymuje numer, czynność i cel nakładki,
+    liczbę cięć oraz opis. Minutnik pozostaje tylko w ostatnim podkroku.
+    Kroki bez definicji są kopiowane bez zmian.
+    
+    raw_recipe - przepis z create_json_recipe.
+    techniques_data_or_path - ścieżka do techniques.json lub wczytany słownik.
+    """
+
     if isinstance(techniques_data_or_path, str):
         with open(techniques_data_or_path, "r", encoding="utf-8") as f:
             techniques = json.load(f)

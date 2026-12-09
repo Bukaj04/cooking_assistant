@@ -1,0 +1,101 @@
+{
+  "ingredients": [
+    "6 ripe tomatoes",
+    "1 cucumber",
+    "1 green bell pepper",
+    "1/2 red onion",
+    "2 garlic cloves",
+    "1 slice stale white bread",
+    "1 cup cold water",
+    "3 tablespoons extra virgin olive oil",
+    "2 tablespoons sherry vinegar",
+    "1 teaspoon salt"
+  ],
+  "steps": [
+    {
+      "step_number": "1",
+      "user_instruction": "Roughly chop the tomatoes.",
+      "assistance_mode": "vision",
+      "action_ingredients": {
+        "yolo_class": "tomato",
+        "action": "chop"
+      },
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "2",
+      "user_instruction": "Peel the cucumber and cut it into thick slices.",
+      "assistance_mode": "vision",
+      "action_ingredients": {
+        "yolo_class": "cucumber",
+        "action": "slice"
+      },
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "3",
+      "user_instruction": "Chop the green bell pepper.",
+      "assistance_mode": "vision",
+      "action_ingredients": {
+        "yolo_class": "pepper",
+        "action": "chop"
+      },
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "4",
+      "user_instruction": "Chop the red onion.",
+      "assistance_mode": "vision",
+      "action_ingredients": {
+        "yolo_class": "onion",
+        "action": "chop"
+      },
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "5",
+      "user_instruction": "Mince the garlic cloves.",
+      "assistance_mode": "vision",
+      "action_ingredients": {
+        "yolo_class": "garlic_clove",
+        "action": "mince"
+      },
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "6",
+      "user_instruction": "Tear the bread into pieces and soak it in the cold water.",
+      "assistance_mode": "manual",
+      "action_ingredients": {},
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "7",
+      "user_instruction": "Put the vegetables, soaked bread, olive oil, vinegar and salt in a blender and blend until smooth.",
+      "assistance_mode": "manual",
+      "action_ingredients": {},
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "8",
+      "user_instruction": "Taste and adjust the seasoning.",
+      "assistance_mode": "manual",
+      "action_ingredients": {},
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "9",
+      "user_instruction": "Chill the soup in the fridge for 2 hours.",
+      "assistance_mode": "timer",
+      "action_ingredients": {},
+      "timer_duration_sec": 7200
+    },
+    {
+      "step_number": "10",
+      "user_instruction": "Serve cold, drizzled with a little olive oil.",
+      "assistance_mode": "manual",
+      "action_ingredients": {},
+      "timer_duration_sec": null
+    }
+  ]
+}

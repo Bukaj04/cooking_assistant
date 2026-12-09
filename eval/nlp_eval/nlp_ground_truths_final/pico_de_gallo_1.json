@@ -1,0 +1,108 @@
+{
+  "ingredients": [
+    "tomatoes",
+    "onion",
+    "fresh cilantro",
+    "lime juice",
+    "jalapeno (optional)",
+    "salt",
+    "pepper"
+  ],
+  "steps": [
+    {
+      "step_number": "1.1",
+      "user_instruction": "Dice the tomatoes.",
+      "assistance_mode": "vision",
+      "action_ingredients": {
+        "yolo_class": "tomato",
+        "action": "halve",
+        "slices": 1,
+        "description": "Cut the tomato in half."
+      },
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "1.2",
+      "user_instruction": "Dice the tomatoes.",
+      "assistance_mode": "vision",
+      "action_ingredients": {
+        "yolo_class": "tomato_half",
+        "action": "dice",
+        "slices": 5,
+        "description": "Cut a grid pattern on the tomato half to dice."
+      },
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "2.1",
+      "user_instruction": "Dice the onion.",
+      "assistance_mode": "vision",
+      "action_ingredients": {
+        "yolo_class": "onion",
+        "action": "halve",
+        "slices": 1,
+        "description": "Cut the onion in half, leaving the root intact."
+      },
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "2.2",
+      "user_instruction": "Dice the onion.",
+      "assistance_mode": "vision",
+      "action_ingredients": {
+        "yolo_class": "onion_half",
+        "action": "slice_width",
+        "slices": 6,
+        "description": "Make parallel lengthwise cuts towards the root, without cutting through it."
+      },
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "2.3",
+      "user_instruction": "Dice the onion.",
+      "assistance_mode": "vision",
+      "action_ingredients": {
+        "yolo_class": "onion_half",
+        "action": "slice_length",
+        "slices": 6,
+        "description": "Make crosswise cuts to produce dice."
+      },
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "3",
+      "user_instruction": "Dice the jalapeno.",
+      "assistance_mode": "manual",
+      "action_ingredients": {},
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "4",
+      "user_instruction": "Finely chop the cilantro.",
+      "assistance_mode": "manual",
+      "action_ingredients": {},
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "5",
+      "user_instruction": "Place the diced ingredients in a glass or non-reactive bowl.",
+      "assistance_mode": "manual",
+      "action_ingredients": {},
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "6",
+      "user_instruction": "Squeeze in fresh lime juice and season with salt and pepper.",
+      "assistance_mode": "manual",
+      "action_ingredients": {},
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "7",
+      "user_instruction": "Stir to combine.",
+      "assistance_mode": "manual",
+      "action_ingredients": {},
+      "timer_duration_sec": null
+    }
+  ]
+}

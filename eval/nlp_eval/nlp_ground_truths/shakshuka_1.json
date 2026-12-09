@@ -1,0 +1,124 @@
+{
+  "ingredients": [
+    "3 tablespoons extra virgin olive oil",
+    "1 yellow onion",
+    "2 green bell peppers",
+    "2 garlic cloves",
+    "kosher salt",
+    "1 teaspoon coriander",
+    "1 teaspoon sweet paprika",
+    "1/2 teaspoon cumin",
+    "red pepper flakes (optional)",
+    "6 medium tomatoes",
+    "1/2 cup tomato sauce",
+    "6 large eggs",
+    "fresh parsley",
+    "fresh mint",
+    "feta cheese (optional)"
+  ],
+  "steps": [
+    {
+      "step_number": "1",
+      "user_instruction": "Chop the onion.",
+      "assistance_mode": "vision",
+      "action_ingredients": {
+        "yolo_class": "onion",
+        "action": "chop"
+      },
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "2",
+      "user_instruction": "Chop the bell peppers.",
+      "assistance_mode": "vision",
+      "action_ingredients": {
+        "yolo_class": "pepper",
+        "action": "chop"
+      },
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "3",
+      "user_instruction": "Chop the garlic cloves.",
+      "assistance_mode": "vision",
+      "action_ingredients": {
+        "yolo_class": "garlic_clove",
+        "action": "chop"
+      },
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "4",
+      "user_instruction": "Dice the tomatoes.",
+      "assistance_mode": "vision",
+      "action_ingredients": {
+        "yolo_class": "tomato",
+        "action": "dice"
+      },
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "5",
+      "user_instruction": "Heat 3 tablespoons of olive oil in a large, heavy skillet over medium heat until it shimmers.",
+      "assistance_mode": "manual",
+      "action_ingredients": {},
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "6",
+      "user_instruction": "Add the onion, bell peppers and garlic, and season with salt, coriander, paprika, cumin and pepper flakes.",
+      "assistance_mode": "manual",
+      "action_ingredients": {},
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "7",
+      "user_instruction": "Cook, stirring, until the vegetables are tender.",
+      "assistance_mode": "timer",
+      "action_ingredients": {},
+      "timer_duration_sec": 300
+    },
+    {
+      "step_number": "8",
+      "user_instruction": "Add the diced tomatoes and 1/2 cup of tomato sauce to the skillet.",
+      "assistance_mode": "manual",
+      "action_ingredients": {},
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "9",
+      "user_instruction": "Bring to a boil, then cover and simmer.",
+      "assistance_mode": "timer",
+      "action_ingredients": {},
+      "timer_duration_sec": 900
+    },
+    {
+      "step_number": "10",
+      "user_instruction": "Uncover and cook a few more minutes until the sauce has thickened.",
+      "assistance_mode": "manual",
+      "action_ingredients": {},
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "11",
+      "user_instruction": "Make holes in the sauce with the back of a spoon and crack an egg into each hole.",
+      "assistance_mode": "manual",
+      "action_ingredients": {},
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "12",
+      "user_instruction": "Cover the skillet and poach the eggs over medium-low heat until the whites have set and the yolks are still runny.",
+      "assistance_mode": "manual",
+      "action_ingredients": {},
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "13",
+      "user_instruction": "Garnish with fresh parsley and mint and serve immediately.",
+      "assistance_mode": "manual",
+      "action_ingredients": {},
+      "timer_duration_sec": null
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Bezdotykowy asystent gotowania z nakładką AR
 
-Prototyp asystenta kulinarnego wykonany w ramach pracy inżynierskiej *„Projekt i ocena bezdotykowego, wielokanałowego asystenta gotowania z nakładką informacyjną na obrazie z kamery, sterowanego gestami i głosem”* (Politechnika Gdańska, WETI, 2026).
+Prototyp asystenta kulinarnego wykonany w ramach pracy inżynierskiej *„Projekt i ocena bezdotykowego, wielokanałowego asystenta gotowania z nakładką informacyjną na obrazie z kamery, sterowanego gestami i głosem”*.
 
 System:
 - przekształca przepis zapisany w dowolnej formie tekstowej (TXT) w ustrukturyzowaną listę kroków za pomocą lokalnego modelu językowego (Ollama, Gemma 4 E4B), a następnie rozkłada czynności na kroki elementarne,
@@ -25,28 +25,29 @@ Całość działa lokalnie, bez połączenia z internetem.
 
 ## Instalacja
 
-```bash
-git clone https://github.com/Bukaj04/cooking_assistant.git
-cd cooking_assistant
-python -m venv .venv
-.venv\Scripts\activate
-```
 
-1. **PyTorch z CUDA** – zainstaluj wersję odpowiednią dla swojej karty według instrukcji na [pytorch.org](https://pytorch.org/get-started/locally/), np.:
+1. **Środowisko wirtualne** – w głównym folderze projektu utwórz i aktywuj środowisko z Pythonem 3.13:
+   ```bash
+   cd cooking_assistant
+   py -3.13 -m venv .venv
+   .venv\Scripts\activate
+   ```
+
+2. **PyTorch z CUDA** – zainstaluj wersję odpowiednią dla swojej karty według instrukcji na [pytorch.org](https://pytorch.org/get-started/locally/), np.:
    ```bash
    pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
    ```
-2. **Pozostałe biblioteki**:
+3. **Pozostałe biblioteki**:
    ```bash
    pip install -r requirements.txt
    ```
-3. **Model językowy**:
+4. **Model językowy**:
    ```bash
    ollama pull gemma4:e4b
    ```
-4. **Model rozpoznawania mowy** – pobierz [`vosk-model-small-en-us-0.15`](https://alphacephei.com/vosk/models) i rozpakuj do folderu `models/`, tak aby powstała ścieżka `models/vosk-model-small-en-us-0.15/`.
+5. **Model rozpoznawania mowy** – pobierz [`vosk-model-small-en-us-0.15`](https://alphacephei.com/vosk/models) i rozpakuj do folderu `models/`, tak aby powstała ścieżka `models/vosk-model-small-en-us-0.15/`.
 
-Modele segmentacji (`models/best.pt`) i rozpoznawania gestów (`models/gesture_recognizer.task`) są dołączone do repozytorium.
+Modele segmentacji (`models/best.pt`) i rozpoznawania gestów (`models/gesture_recognizer.task`) są dołączone do projektu.
 
 ## Kalibracja kamery
 
@@ -85,6 +86,22 @@ Domyślnie kamera AR ma indeks 0, a kamera użytkownika indeks 1. W razie potrze
 
 Gest należy przytrzymać ok. 1 s.
 
+## Skrypty ewaluacyjne
+
+Folder `eval/` zawiera skrypty użyte w testach opisanych w pracy. 
+
+- **Test sterowania** – uruchamiany z głównego folderu projektu:
+  ```bash
+  python eval/controls_test.py gest   # trafność gestów
+  python eval/controls_test.py glos   # trafność komend głosowych
+  ```
+  Program wyświetla losowo kolejne komendy i mierzy, czy i po jakim czasie zostały rozpoznane. Wyniki zapisywane są do pliku CSV.
+- **Porównanie modeli językowych** – można uruchomić z dowolnego folderu:
+  ```bash
+  python eval/nlp_eval/nlp_benchmark.py
+  ```
+  Skrypt przetwarza przepisy z `eval/nlp_eval/recipes_txt/` wybranymi modelami Ollama i porównuje wyniki ze wzorcami. Wymaga pobrania porównywanych modeli (`ollama pull <model>`).
+
 ## Struktura repozytorium
 
 | Plik | Zawartość |
@@ -101,6 +118,7 @@ Gest należy przytrzymać ok. 1 s.
 | `voice_recognition.py` | rozpoznawanie komend głosowych |
 | `models/` | modele segmentacji, gestów i mowy |
 | `recipes/` | przepisy |
+| `eval/` | skrypty ewaluacyjne (test sterowania, porównanie modeli językowych) |
 
 ## Ograniczenia
 

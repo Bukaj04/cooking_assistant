@@ -1,10 +1,7 @@
+"""Przetwarzanie tekstu przepisu lokalnym modelem językowym i walidacja wyniku."""
 from ollama import chat, ChatResponse
 import json
 from typing import Any, Dict, List
-
-#names: ['cucumber', 'garlic_clove', 'mix', 'onion', 'onion_half', 'pepper', 'pepper_slice', 'tomato', 'tomato_half']
-#actions: ['chop/siekanie', 'dice/krojenie w kostke', 'slice/plastry', 'crush', 'mince/drobne siekanie', 'halve', 'strips/papryka', 'feathers/piórka', 'none',]
-
 
 prompt_list = """
 You are an embedded NLP data parser for an AR cooking assistant. 
@@ -204,7 +201,14 @@ Slice the chicken, arrange it on the peppers and onions and finish with a squeez
 last_stats = {}
 
 def standardize_recipe(system_prompt, model_name, recipe_text:str, keep_alive="5m"):
-  """Zwraca odpowiedź lokalnego modelu"""
+  """Zwraca odpowiedź lokalnego modelu
+
+    system_prompt - instrukcja dla modelu.
+    model_name - nazwa modelu w Ollama, np. "gemma4:e4b".
+    recipe_text - tekst przepisu.
+    keep_alive - czas utrzymania modelu w pamięci po wywołaniu; 0 zwalnia VRAM od razu.
+  
+  """
   global last_stats
   response: ChatResponse = chat(
     model=f'{model_name}',
@@ -224,22 +228,26 @@ def standardize_recipe(system_prompt, model_name, recipe_text:str, keep_alive="5
     think=False
   )
 
-  last_stats = {
-        "prompt_tokens": response.prompt_eval_count,
-        "output_tokens": response.eval_count,
-        "tokens_per_s": round(response.eval_count / (response.eval_duration / 1e9), 1)
-                        if response.eval_duration else None,
+  last_stats = {    #statystyki zbierane podczas testów nlp
+      "prompt_tokens": response.prompt_eval_count,
+      "output_tokens": response.eval_count,
+      "tokens_per_s": round(response.eval_count / (response.eval_duration / 1e9), 1)
+                      if response.eval_duration else None,
     }
+  
   return response['message']['content']
 
-YOLO_CLASSES = {'cucumber', 'garlic', 'garlic_clove', 'mix', 'onion', 'onion_half', 'pepper', 'pepper_slice', 'tomato', 'tomato_half'}
+#dostępne akcje jakie może zwrócić model
 ACTIONS = {'chop', 'dice', 'slice', 'crush', 'mince', 'halve', "strips", "feathers"}
 
 CLASS_MAP = {"onion_half": "onion", "tomato_half": "tomato",
              "pepper_slice": "pepper", "garlic": "garlic_clove"}
-YOLO_CLASSES = {"cucumber", "garlic_clove", "onion", "pepper", "tomato"}
+
+#klasy które może zwrócić model przed rozszerzeniem
+YOLO_CLASSES = {"cucumber", "garlic_clove", "onion", "pepper", "tomato"} 
 
 def unwrap(data, key):
+  """Wyciąga listę spod klucza niezależnie od tego, czy model zwrócił słownik, listę czy pojedynczy element."""
   if isinstance(data, dict) and key in data:
         return data[key]
   if isinstance(data, list):
@@ -251,6 +259,7 @@ def unwrap(data, key):
 
 
 def to_sec(value):
+  """Zamienia czas minutnika na dodatnią liczbę sekund lub None."""
   try:
     sec = int(float(value))
   except (TypeError, ValueError):
@@ -259,6 +268,9 @@ def to_sec(value):
 
 
 def valid_action(ai):
+    """Sprawdza parę (klasa składnika, czynność) zwróconą przez model.
+    Sprowadza ewentualne klasy pośrednie do klas bazowych.
+    """
     if isinstance(ai, list):
         ai = next((a for a in ai if isinstance(a, dict)), None)
     if not isinstance(ai, dict):
@@ -269,18 +281,27 @@ def valid_action(ai):
         return {"yolo_class": cls, "action": act}
     return None
 
+
+
 def create_json_recipe(steps_raw, ingredients_raw):
-  "Łączy i waliduje składniki oraz kroki przepisu w formacie JSON"
+  """Łączy odpowiedzi modelu (kroki i składniki) w przepis i waliduje go.
+
+    Kroki bez instrukcji są pomijane, numeracja jest nadawana od nowa,
+    a tryb pomocy wynika z zawartości kroku: poprawna czynność -> "vision",
+    czas -> "timer", w pozostałych przypadkach "manual"."""
+
+  
   ingredients = unwrap(json.loads(ingredients_raw), "ingredients")
   steps:Any = unwrap(json.loads(steps_raw), "steps")
 
-  ingredients_list = [str(i).strip() for i in ingredients if str(i).strip()] #lista składników
+  #lista składników
+  ingredients_list = [str(i).strip() for i in ingredients if str(i).strip()] 
 
   sanitized_steps: List[Dict[str, Any]] = []
 
   for step in steps:
     if not isinstance(step, dict):
-        continue
+      continue
 
     action = valid_action(step.get("action_ingredients"))
     instruct = str(step.get("user_instruction") or "").strip()
@@ -301,7 +322,7 @@ def create_json_recipe(steps_raw, ingredients_raw):
           "user_instruction": instruct,
           "assistance_mode": mode,
           "action_ingredients": action if mode == "vision" else {},
-          "timer_duration_sec": timer if mode == "timer" else None,
+          "timer_duration_sec": timer,
       })
 
   if not sanitized_steps:

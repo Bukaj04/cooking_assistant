@@ -1,3 +1,4 @@
+"""Centralny kontroler: kalibracja, pętla główna, obsługa komend, minutniki i nakładki AR."""
 import threading
 import cv2
 from ultralytics import YOLO
@@ -75,6 +76,7 @@ def create_instructions_panel(step_data, ingredients, width=600, height=800):
     return panel
 
 class ThreadedCamera:
+    """Klasa kamery w osobnym wątku"""
     def __init__(self,src, width, height):
         self.src = src
         self.cap = cv2.VideoCapture(src)
@@ -96,6 +98,7 @@ class ThreadedCamera:
 
 
     def read(self):
+        """Zwraca najnowszą klatkę"""
         if self.frame is None:
             return None, self.frame_id
         return self.frame.copy(), self.frame_id
@@ -173,7 +176,10 @@ class Timer:
 
 
 def launch_ar(recipe_data):
-    """Uruchamia główną pętlę systemu"""
+    """Uruchamia główną pętlę systemu
+    Kolejno: kalibracja zewnętrzna ArUco, uruchomienie wątków kamer, gestów
+    i głosu, wczytanie modelu segmentacji, a następnie pętla główna
+    """
     #kalibracja Aruco
     cap = cv2.VideoCapture(0)
 
@@ -187,22 +193,29 @@ def launch_ar(recipe_data):
         print("Kalibracja nie powiodła się")
         return
 
+    # kamera AR zwolniona po kalibracji
     cap.release()
+
+
     touchless_camera = ThreadedCamera(1, 600, 600)
     AR_camera = ThreadedCamera(0, FRAME_W, FRAME_H)
 
-
+    #inicjalizacja wątku rozpoznawania komend głosowych
     voice_q = queue.Queue()
     audio_thread = voice_recognition.audio_thread
     threading.Thread(target=audio_thread, args=(voice_q,), daemon=True).start()
 
 
+    #inicjalizacja kolejki gestów
     gesture_q = queue.Queue()
-    stop_event = threading.Event() #flaga sprawdzająca
-    shared = {"preview": None}  #przechowuje klatki
+    #flaga sprawdzająca
+    stop_event = threading.Event() 
+
+    #przechowuje klatki
+    shared = {"preview": None}  
 
     def gesture_worker(camera, gesture_q, stop_event, shared):
-
+        """Klasyfikuje każdą nową klatkę kamery użytkownika"""
         recognizer_setup = gesture_recognition.setup()
         gesture_status = {"candidate":"None", "hold_since":0.0, "sent":False, "last_action_time":0.0}
         last_id = -1
@@ -217,7 +230,8 @@ def launch_ar(recipe_data):
             cmd = gesture_recognition.gesture_recognition(recognizer_setup, frame, gesture_status)
             if cmd:
                 gesture_q.put((cmd, time.time()))
-    
+
+    #uruchomienie wątku gestów
     threading.Thread(target=gesture_worker, args=(touchless_camera, gesture_q, stop_event, shared), daemon=True).start()
     gesture_block_until = 0.0
 
@@ -266,7 +280,7 @@ def launch_ar(recipe_data):
     try:
         while True:
             frame_AR, fid = AR_camera.read()
-            if frame_AR is None or fid == last_id:
+            if frame_AR is None or fid == last_id: # ta sama klatka co poprzednio -> nie przetwarzamy ponownie
                 time.sleep(0.002)
                 continue
             last_id = fid
@@ -284,7 +298,7 @@ def launch_ar(recipe_data):
                 displayed_instructions = current_step
                 cv2.imshow("Instrukcje", instruction_panel)
 
-            #TIMERS
+            #dodaje wykryty minutnik do słownika
             if timer_duration and step_id not in active_timers:
                 active_timers[step_id] = Timer(
                     time=timer_duration,
@@ -311,16 +325,16 @@ def launch_ar(recipe_data):
             except queue.Empty:
                 pass
 
-            if step['assistance_mode'] == 'vision' and action_ing:
+            if step['assistance_mode'] == 'vision' and action_ing: # segmentacja tylko w krokach wizji
 
                 active_object = action_ing["yolo_class"]
                 cls_id = NAME2ID.get(active_object)
                 results = model.track(
                     source=frame_AR,
                     imgsz=640,
-                    persist=True,        # Utrzymuje pamięć o obiektach między klatkami
+                    persist=True,        # utrzymuje pamięć o obiektach między klatkami
                     tracker="bytetrack.yaml",
-                    classes=[cls_id] if cls_id is not None else None,
+                    classes=[cls_id] if cls_id is not None else None, # wykrywana tylko klasa składnika z bieżącego kroku
                     conf=0.4,
                     iou=0.45,
                     retina_masks=False,

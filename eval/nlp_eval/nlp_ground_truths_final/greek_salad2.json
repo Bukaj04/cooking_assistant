@@ -1,0 +1,157 @@
+{
+  "ingredients": [
+    "3 tomatoes",
+    "4 Lebanese cucumbers",
+    "1/2 small red onion",
+    "1 small green bell pepper",
+    "250 g feta",
+    "125 g black kalamata olives",
+    "1 tsp dried oregano",
+    "1 garlic clove",
+    "1 tsp dried oregano",
+    "1/4 tsp salt",
+    "freshly ground black pepper",
+    "3 tbsp red wine vinegar",
+    "6 tbsp extra virgin olive oil"
+  ],
+  "steps": [
+    {
+      "step_number": "1.1",
+      "user_instruction": "Mince the garlic clove.",
+      "assistance_mode": "vision",
+      "action_ingredients": {
+        "yolo_class": "garlic_clove",
+        "action": "slice_width",
+        "slices": 4,
+        "description": "Make fine lengthwise cuts on the garlic."
+      },
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "1.2",
+      "user_instruction": "Mince the garlic clove.",
+      "assistance_mode": "vision",
+      "action_ingredients": {
+        "yolo_class": "garlic_clove",
+        "action": "slice_length",
+        "slices": 12,
+        "description": "Make very fine crosswise cuts to mince."
+      },
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "2",
+      "user_instruction": "Place the dressing ingredients in a jar and shake until well combined.",
+      "assistance_mode": "manual",
+      "action_ingredients": {},
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "3",
+      "user_instruction": "Set the dressing aside for 20 minutes to let the flavours infuse.",
+      "assistance_mode": "timer",
+      "action_ingredients": {},
+      "timer_duration_sec": 1200
+    },
+    {
+      "step_number": "4.1",
+      "user_instruction": "Cut each tomato into 6 wedges, then cut each wedge into 3 or 4 pieces.",
+      "assistance_mode": "vision",
+      "action_ingredients": {
+        "yolo_class": "tomato",
+        "action": "halve",
+        "slices": 1,
+        "description": "Cut the tomato in half."
+      },
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "4.2",
+      "user_instruction": "Cut each tomato into 6 wedges, then cut each wedge into 3 or 4 pieces.",
+      "assistance_mode": "vision",
+      "action_ingredients": {
+        "yolo_class": "tomato_half",
+        "action": "dice",
+        "slices": 7,
+        "description": "Cut a dense grid pattern on the tomato half to chop."
+      },
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "5",
+      "user_instruction": "If the tomato is watery, scoop out the watery seeds with a teaspoon.",
+      "assistance_mode": "manual",
+      "action_ingredients": {},
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "6",
+      "user_instruction": "Slice the cucumbers into 1/2 cm thick slices.",
+      "assistance_mode": "vision",
+      "action_ingredients": {
+        "yolo_class": "cucumber",
+        "action": "slice_length",
+        "slices": 12,
+        "description": "Cut the cucumber crosswise into even slices."
+      },
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "7",
+      "user_instruction": "Peel and finely slice the red onion into rings.",
+      "assistance_mode": "vision",
+      "action_ingredients": {
+        "yolo_class": "onion",
+        "action": "slice_length",
+        "slices": 10,
+        "description": "Cut the onion into even slices."
+      },
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "8.1",
+      "user_instruction": "Cut the bell pepper into short strips.",
+      "assistance_mode": "vision",
+      "action_ingredients": {
+        "yolo_class": "pepper",
+        "action": "highlight",
+        "slices": 0,
+        "description": "Cut the pepper in half, remove the seeds and cut it into flat pieces."
+      },
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "8.2",
+      "user_instruction": "Cut the bell pepper into short strips.",
+      "assistance_mode": "vision",
+      "action_ingredients": {
+        "yolo_class": "pepper_slice",
+        "action": "slice_width",
+        "slices": 6,
+        "description": "Cut the pepper pieces lengthwise into strips."
+      },
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "9",
+      "user_instruction": "Cut the feta into 1 cm cubes.",
+      "assistance_mode": "manual",
+      "action_ingredients": {},
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "10",
+      "user_instruction": "Place the tomato, cucumber, onion, feta and olives in a bowl, sprinkle with oregano and pour over the dressing.",
+      "assistance_mode": "manual",
+      "action_ingredients": {},
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "11",
+      "user_instruction": "Toss to combine and serve immediately.",
+      "assistance_mode": "manual",
+      "action_ingredients": {},
+      "timer_duration_sec": null
+    }
+  ]
+}

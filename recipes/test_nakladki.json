@@ -1,0 +1,68 @@
+{
+  "ingredients": ["1 cucumber", "1 tomato", "1 onion", "1 garlic clove", "1 pepper"],
+  "steps": [
+    {
+      "step_number": "1",
+      "user_instruction": "Start the timer and leave it running while you prepare the vegetables.",
+      "assistance_mode": "timer",
+      "action_ingredients": {},
+      "timer_duration_sec": 600
+    },
+    {
+      "step_number": "2.1",
+      "user_instruction": "Slice the cucumber.",
+      "assistance_mode": "vision",
+      "action_ingredients": {"yolo_class": "cucumber", "action": "slice_length", "slices": 12,
+                             "description": "Cut the cucumber crosswise into even slices."},
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "2.2",
+      "user_instruction": "Cut the cucumber lengthwise.",
+      "assistance_mode": "vision",
+      "action_ingredients": {"yolo_class": "cucumber", "action": "slice_width", "slices": 4,
+                             "description": "Cut the cucumber lengthwise into strips."},
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "3.1",
+      "user_instruction": "Dice the tomato.",
+      "assistance_mode": "vision",
+      "action_ingredients": {"yolo_class": "tomato", "action": "halve", "slices": 1,
+                             "description": "Cut the tomato in half."},
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "3.2",
+      "user_instruction": "Dice the tomato.",
+      "assistance_mode": "vision",
+      "action_ingredients": {"yolo_class": "tomato_half", "action": "dice", "slices": 5,
+                             "description": "Cut a grid pattern on the tomato half to dice."},
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "4",
+      "user_instruction": "Finely chop the onion half.",
+      "assistance_mode": "vision",
+      "action_ingredients": {"yolo_class": "onion_half", "action": "chop",
+                             "description": "Chop the onion half finely."},
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "5",
+      "user_instruction": "Crush the garlic clove.",
+      "assistance_mode": "vision",
+      "action_ingredients": {"yolo_class": "garlic_clove", "action": "crush", "slices": 1,
+                             "description": "Press the garlic clove with the flat side of the knife."},
+      "timer_duration_sec": null
+    },
+    {
+      "step_number": "6",
+      "user_instruction": "Cut the pepper into strips.",
+      "assistance_mode": "vision",
+      "action_ingredients": {"yolo_class": "pepper", "action": "highlight",
+                             "description": "Cut the pepper into strips."},
+      "timer_duration_sec": null
+    }
+  ]
+}

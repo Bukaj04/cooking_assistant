@@ -1,7 +1,15 @@
 import cv2
 import numpy as np
 
+"""
+STEROWANIE
+
+ENTER - uruchamia proces kalibracji
+ESC - w trakcie zbierania klatek przerywa i zeruje próbki, a przed rozpoczęciem zamyka okno bez wyniku
+
+"""
 def calculate_matrix(corners, frame_size):
+    """Wyznacza pozę kamery względem znacznika ArUco"""
     if corners is None:
         return None, None, None, None
     marker_size = 0.1 #w metrach
@@ -26,6 +34,7 @@ def calculate_matrix(corners, frame_size):
 
         
 def aruco_detection(cap, expected_id = 27):
+    """Interaktywnie zbiera położenie znacznika ArUco do kalibracji zewnętrznej."""
     aruco_dict = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_5X5_50)
     aruco_params = cv2.aruco.DetectorParameters()
     detector = cv2.aruco.ArucoDetector(aruco_dict, aruco_params)
@@ -92,6 +101,7 @@ def aruco_detection(cap, expected_id = 27):
         return None, frame_size
 
 def read_K():
+    """Odczytuje macierz wewnętrzną i współczynniki dystorsji z pliku camera_calibration.npz"""
     data = np.load("camera_calibration.npz")
     K = data["camera_matrix"]          # macierz wewnetrzna 3x3
     dist = data["dist_coeffs"]         # wspolczynniki dystorsji

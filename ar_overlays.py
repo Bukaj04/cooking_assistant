@@ -1,9 +1,22 @@
+"""
+Nakładki AR rysowane na podstawie masek segmentacji wykrytego składnika.
+Wspólne argumenty funkcji:
+    frame: klatka BGR, na której rysowana jest nakładka.
+    annotated_frame: wynik model.track() dla tej klatki.
+    model: model YOLO.
+    active_object: nazwa klasy składnika z bieżącego kroku.
+    slices: liczba cięć wyświetlanych przez nakładkę.
+Każda funkcja zwraca klatkę z naniesioną nakładką.
+
+"""
+
 import cv2
 import numpy as np
 import math
 import time
 
 def slice_length(frame, annotated_frame, model, active_object, slices):
+    """Rysuje linie cięcia w poprzek dłuższej osi składnika"""
     slices = max(1, int(slices))
     orig_h, orig_w = annotated_frame.orig_shape
     ex_matrix = np.zeros((orig_h, orig_w), dtype=np.uint8)
@@ -67,6 +80,7 @@ def slice_length(frame, annotated_frame, model, active_object, slices):
 
 
 def halve(frame, annotated_frame, model, active_object):
+    """Rysuje jedną linię przekrojenia na pół, w poprzek dłuższej osi dopasowanej elipsy."""
 
     orig_h, orig_w = annotated_frame.orig_shape
     ex_matrix = np.zeros((annotated_frame.orig_shape),frame.dtype)
@@ -131,7 +145,10 @@ def halve(frame, annotated_frame, model, active_object):
 
 
 def dice(frame, annotated_frame, model, active_object, is_chop = False, slices = None):
-        
+    """Rysuje siatkę cięć w kostkę na podstawie dopasowanej elipsy.
+    Gdy liczba cięć nie jest podana, przyjmowane jest 12 dla siekania i 8 dla krojenia w kostkę.
+    """
+    
     orig_h, orig_w = annotated_frame.orig_shape
     ex_matrix = np.zeros((annotated_frame.orig_shape),frame.dtype)
     mask_color = cv2.cvtColor(ex_matrix, cv2.COLOR_GRAY2BGR)
@@ -207,9 +224,6 @@ def dice(frame, annotated_frame, model, active_object, is_chop = False, slices =
                 pt4 = (short_begin2 + i*vec_d).astype(np.int32)
                 cv2.line(mask_color, tuple(pt3), tuple(pt4), (0, 255, 255), 2)
 
-
-
-
             mask_binary = cv2.cvtColor(mask_binary, cv2.COLOR_GRAY2BGR)
             mask_comb = cv2.bitwise_and(mask_binary,mask_color)
             frame_final = cv2.addWeighted(frame_final, 1.0, mask_comb, 0.5, 0.0)
@@ -220,15 +234,20 @@ def dice(frame, annotated_frame, model, active_object, is_chop = False, slices =
 
 
 
-def slice_width(frame,annotated_frame, model, active_object, slices): #based on rectangle
+def slice_width(frame,annotated_frame, model, active_object, slices):
+    """Rysuje linie cięcia równoległe do dłuższej osi składnika"""
+
+    slices = max(1, int(slices))
     orig_h, orig_w = annotated_frame.orig_shape
     
     ex_matrix = np.zeros((orig_h, orig_w), dtype=np.uint8)
     mask_color = cv2.cvtColor(ex_matrix, cv2.COLOR_GRAY2BGR)
     frame_fin = frame.copy()
-    slices = max(1, int(slices))
+    
+    
     if annotated_frame.masks is not None:
         objects_arr = annotated_frame.masks.data.cpu().numpy()
+
         
         for i, maska in enumerate(objects_arr):
             class_id = int(annotated_frame.boxes.cls[i])
@@ -287,7 +306,15 @@ def slice_width(frame,annotated_frame, model, active_object, slices): #based on 
 
 
 def crush(frame,annotated_frame, model, active_object, mtx, tvec, rvec, dist):
-    
+    """Rysuje animowaną strzałkę opadającą prostopadle do blatu na środek składnika.
+    mtx - macierz wewnętrzna kamery
+    tvec - wektor translacji pozy kamery
+    rvec - wektor rotacji pozy kamery
+    dist - współczynniki dystorcji
+    """
+
+    # homografia płaszczyzny blatu na obraz: H = K [r1 r2 t];
+    # jej odwrotność przenosi punkty z obrazu na blat
     R,_ = cv2.Rodrigues(rvec)
     H_matrix = mtx @ np.column_stack((R[:, 0], R[:, 1], tvec))
     H_inv = np.linalg.inv(H_matrix)
@@ -311,14 +338,19 @@ def crush(frame,annotated_frame, model, active_object, mtx, tvec, rvec, dist):
             M = cv2.moments(mask_binary)
             if M["m00"] == 0:
                 continue
+
+            #środek maski obliczony z momentów
             cent_x = int(M["m10"]/M["m00"])
             cent_y = int(M["m01"]/M["m00"])
 
+            # dzielenie przez trzecią współrzędną daje położenie
+            # składnika w układzie znacznika
             pt_screen = np.array([cent_x, cent_y, 1.0])
             pt_board = H_inv @ pt_screen
             X_obj = pt_board[0] / pt_board[2]
             Y_obj = pt_board[1] / pt_board[2]
 
+            #parametry rysowanej strzałki
             curr_time = time.time()
             speed = 8.0
             amp = 0.01
@@ -341,8 +373,9 @@ def crush(frame,annotated_frame, model, active_object, mtx, tvec, rvec, dist):
 
 
 def highlight(frame, annotated_frame, model, active_object, color = (255, 0, 255)):
-    orig_h, orig_w = annotated_frame.orig_shape
-        
+    """Podświetla maskę składnika; nakładka zastępcza dla czynności bez dedykowanej nakładki."""
+
+    orig_h, orig_w = annotated_frame.orig_shape    
     mask_color = np.full_like(frame, color)
     frame_fin = frame.copy()
 

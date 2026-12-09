@@ -1,3 +1,4 @@
+"""Menu główne programu"""
 import customtkinter as ctk
 from tkinter import filedialog
 import json
@@ -7,8 +8,6 @@ import os
 import controller
 
 MODEL_NAME = 'gemma4:e4b'
-
-
 
 def load_json(filepath):
     if not os.path.exists(filepath):
